@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePath AI — See Your Career Before You Choose It</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">FuturePath AI</a>
+        <ul class="nav-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1 class="hero-title">See your career before you choose it</h1>
+            <p class="hero-subtitle">Simulate your 5-year path in any profession. Get salary, stress, satisfaction, and regret probability — powered by AI.</p>
+        </section>
+
+        <section class="simulator">
+            <form id="career-form" class="simulator-form">
+                <div class="card form-card">
+                    <h2 class="card-title">Choose Your Path</h2>
+                    <label for="career-select" class="label">Career</label>
+                    <select id="career-select" name="career" required class="select">
+                        <option value="">— Select a career —</option>
+                        <option value="Software Developer">Software Developer</option>
+                        <option value="Doctor">Doctor</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Lawyer">Lawyer</option>
+                        <option value="Marketing Manager">Marketing Manager</option>
+                        <option value="Entrepreneur">Entrepreneur</option>
+                        <option value="Designer">Designer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Content Creator">Content Creator</option>
+                        <option value="Engineer">Engineer</option>
+                    </select>
+                </div>
+
+                <div class="card quiz-card">
+                    <h2 class="card-title">Personality Quiz</h2>
+                    <p class="quiz-intro">Answer 7 questions so we can tailor your 5-year simulation.</p>
+
+                    <div class="quiz-question">
+                        <p class="question-text">1. What's your priority?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q1" value="High salary" required> High salary</label>
+                            <label class="radio-label"><input type="radio" name="q1" value="Passion"> Passion</label>
+                            <label class="radio-label"><input type="radio" name="q1" value="Balance"> Balance</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">2. Stress tolerance?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q2" value="High" required> High</label>
+                            <label class="radio-label"><input type="radio" name="q2" value="Medium"> Medium</label>
+                            <label class="radio-label"><input type="radio" name="q2" value="Low"> Low</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">3. Personality type?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q3" value="Introvert" required> Introvert</label>
+                            <label class="radio-label"><input type="radio" name="q3" value="Extrovert"> Extrovert</label>
+                            <label class="radio-label"><input type="radio" name="q3" value="Ambivert"> Ambivert</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">4. Learning commitment?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q4" value="Constantly" required> Constantly</label>
+                            <label class="radio-label"><input type="radio" name="q4" value="Occasionally"> Occasionally</label>
+                            <label class="radio-label"><input type="radio" name="q4" value="Minimal"> Minimal</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">5. Work-life balance importance?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q5" value="Critical" required> Critical</label>
+                            <label class="radio-label"><input type="radio" name="q5" value="Important"> Important</label>
+                            <label class="radio-label"><input type="radio" name="q5" value="Flexible"> Flexible</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">6. Competition comfort?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q6" value="Love it" required> Love it</label>
+                            <label class="radio-label"><input type="radio" name="q6" value="Neutral"> Neutral</label>
+                            <label class="radio-label"><input type="radio" name="q6" value="Avoid it"> Avoid it</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text">7. Preference?</p>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="q7" value="Stability" required> Stability</label>
+                            <label class="radio-label"><input type="radio" name="q7" value="Risk"> Risk</label>
+                            <label class="radio-label"><input type="radio" name="q7" value="Mix"> Mix</label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Simulate My Career</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section id="how-it-works" class="section how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step-card">
+                    <span class="step-num">1</span>
+                    <h3>Pick a career</h3>
+                    <p>Choose from 10 professions we simulate.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">2</span>
+                    <h3>Take the quiz</h3>
+                    <p>7 quick questions about your priorities and personality.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">3</span>
+                    <h3>Get your path</h3>
+                    <p>See a 5-year breakdown: salary, stress, satisfaction, and more.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <h2 class="section-title">About FuturePath AI</h2>
+            <p class="about-text">FuturePath AI is a career simulator that helps you visualize a realistic 5-year path before you commit. We combine role-specific data with your quiz answers to estimate match score, regret probability, and year-by-year metrics so you can make a more informed choice.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>FuturePath AI — See your career before you choose it.</p>
+    </footer>
+
+    <script src="responses.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

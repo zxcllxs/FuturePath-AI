@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your 5-Year Career Path — FuturePath AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">FuturePath AI</a>
+        <ul class="nav-links">
+            <li><a href="index.html">New Simulation</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+        </ul>
+    </nav>
+
+    <main class="result-page">
+        <div id="result-container">
+            <!-- Filled by script.js from URL params + responses.js -->
+            <div id="result-loading" class="result-loading">
+                <p>Loading your career path...</p>
+            </div>
+            <div id="result-content" class="result-content" hidden>
+                <!-- Dynamic content -->
+            </div>
+            <div id="result-error" class="result-error" hidden>
+                <p>We couldn't load your results. Please <a href="index.html">start a new simulation</a>.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>FuturePath AI — See your career before you choose it.</p>
+    </footer>
+
+    <script src="responses.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Result page: read params and render
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const career = params.get('career');
+            const dataEncoded = params.get('data');
+            const container = document.getElementById('result-container');
+            const loading = document.getElementById('result-loading');
+            const content = document.getElementById('result-content');
+            const errorEl = document.getElementById('result-error');
+
+            if (!career || !dataEncoded) {
+                loading.hidden = true;
+                errorEl.hidden = false;
+                return;
+            }
+
+            let answers;
+            try {
+                answers = JSON.parse(decodeURIComponent(dataEncoded));
+            } catch (e) {
+                loading.hidden = true;
+                errorEl.hidden = true;
+                return;
+            }
+
+            if (typeof renderCareerResult === 'function') {
+                const result = getCareerResponse(career, answers);
+                if (result) {
+                    loading.hidden = true;
+                    content.hidden = false;
+                    renderCareerResult(content, career, result, answers);
+                } else {
+                    loading.hidden = true;
+                    errorEl.hidden = false;
+                }
+            } else {
+                loading.hidden = true;
+                errorEl.hidden = false;
+            }
+        })();
+    </script>
+</body>
+</html>
